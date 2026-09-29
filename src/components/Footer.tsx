@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import Social from './data/SocialLinks'
 import Noise from './Noise'
 
@@ -13,7 +14,7 @@ const Footer = () => {
           patternRefreshInterval={2}
           patternAlpha={10}
         />
-        
+
         <div className='footer-bottom md:flex justify-between items-start mt-15'>
           <div className='md:w-1/2 w-full'>
             <div className='md:w-[50%] w-full'>
@@ -40,7 +41,9 @@ const Footer = () => {
                 {Social.map(iitem => (
                   <>
                     <div>
-                      <p className='md:text-base text-lg text-[#7a7346]'>{iitem.title}</p>
+                      <p className='md:text-base text-lg text-[#7a7346]'>
+                        {iitem.title}
+                      </p>
                     </div>
                   </>
                 ))}
@@ -48,8 +51,29 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className='text-left text-[#7a7346]/50 text-sm md:px-0 pt-20'>
-          <p className='md:text-base text-base'>2026 All rights reserved by Sattva Holistics</p>
+        <div className='flex justify-between'>
+          <div className='text-left text-[#7a7346]/50 text-sm md:px-0 pt-20'>
+            <p className='md:text-base text-base'>
+              2026 All rights reserved by Sattva Holistics
+            </p>
+          </div>
+          <div className=''>
+            <ul className='flex justify-start items-start gap-2 flex-wrap text-left text-[#7a7346]/50 text-sm md:px-0 pt-20'>
+              <li>
+                <Link to='/termsandconditions'>Terms & Conditions</Link>
+              </li>
+
+              <li>
+                <Link to='/refundpolicy'>
+                  Refund & Cancellation
+                </Link>
+              </li>
+
+              <li>
+                <Link to='/privacypolicy'>Privacy Policy</Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </footer>
     </>

@@ -50,7 +50,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ${
-          mobileMenu ? 'max-h-[500px] mt-4' : 'max-h-0'
+          mobileMenu ? 'max-h-125 mt-4' : 'max-h-0'
         }`}
       >
         <div className='bg-white rounded-2xl shadow-lg p-5 flex flex-col'>
