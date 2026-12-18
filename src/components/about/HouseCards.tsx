@@ -1,104 +1,65 @@
-import { motion } from 'framer-motion'
-import Image1 from '../../assets/about/vision.jpg'
-import Image2 from '../../assets/about/girl.jpg'
-import Image3 from '../../assets/about/peaceful.jpg'
+import VisionImg from '../../assets/about/vision.jpg'
+import ReflectionImg from '../../assets/about/girl.jpg'
+import PeacefulImg from '../../assets/about/peaceful.jpg'
 
-interface CardProps {
-  image: string
-  title: string
-  subtitle: string
-  description: string
-}
-
-const cards: CardProps[] = [
+const values = [
   {
-    image: Image1,
-    title: 'Reiki Healing',
-    subtitle: '',
-    description: 'Reconnect with your inner healing energy through the ancient practice of Reiki. Learn to restore physical, emotional, and spiritual balance with gentle, hands-on energy techniques.'
+    title: 'Mindful Awareness',
+    description:
+      'We encourage a deeper connection with yourself through awareness, mindful movement and time for personal reflection.',
+    image: VisionImg
   },
   {
-    image: Image2,
-    title: 'Arc Angels',
-    subtitle: '',
-    description: 'Experience the loving guidance and divine protection of the Archangels. Learn powerful meditation and energy practices to invite clarity, healing, courage, and inner peace into your life.'
+    title: 'Personal Growth',
+    description:
+      'Every journey is unique. Our approach makes space for learning, self-discovery and meaningful personal intentions.',
+    image: ReflectionImg
   },
   {
-    image: Image3,
-    title: 'Shamanic Healing',
-    subtitle: '',
-    description: 'Explore ancient shamanic traditions that help release energetic blockages and reconnect with your true self. Discover sacred healing techniques that promote transformation, balance, and spiritual growth.'
+    title: 'Everyday Balance',
+    description:
+      'We believe wellbeing is a daily practice, woven into moments of stillness, restorative routines and conscious living.',
+    image: PeacefulImg
   }
 ]
 
+/** Optional About-page section: replaces the original repeated course cards. */
 export default function HouseCards() {
   return (
-    <section className="bg-[#f5f5f3] py-20">
-      <div className="mx-auto md:px-10 px-5">
-        <div className="grid lg:grid-cols-3 gap-8">
-          {cards.map((card, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="group relative h-[650px] overflow-hidden cursor-pointer"
-            >
-              {/* Image */}
-              <img
-                src={card.image}
-                alt={card.subtitle}
-                className="
-                  absolute inset-0
-                  w-full h-full object-cover
-                  transition-transform duration-700
-                  group-hover:scale-110
-                "
-              />
+    <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
+      <div className='border-t border-[#7a7346]/25 pt-10 md:pt-14'>
+        <div className='mb-9 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12'>
+          <h2 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
+            Our <span className='italic text-[#7a7346]'>Approach.</span>
+          </h2>
 
-              {/* Overlay */}
-              <div
-                className="
-                  absolute inset-0
-                  bg-black/20
-                  group-hover:bg-black/50
-                  transition-all duration-500
-                "
-              />
+          <p className='max-w-xl text-base leading-[1.8] text-[#5e5b47] md:text-lg'>
+            A thoughtful approach to wellness that values individual needs,
+            meaningful learning and the freedom to grow at your own pace.
+          </p>
+        </div>
 
-              {/* Content */}
-              <div className="absolute bottom-0 left-0 w-full p-10 text-white z-10">
-                <div
-                  className="
-                    transition-all duration-500
-                    group-hover:-translate-y-6
-                  "
-                >
-                  <h3 className="text-4xl font-light leading-none">
-                    {card.title}
-                  </h3>
-
-                  <h4 className="text-5xl italic font-serif leading-none mt-2">
-                    {card.subtitle}
-                  </h4>
-                </div>
-
-                {/* Description */}
-                <div
-                  className="
-                    max-h-0 overflow-hidden
-                    opacity-0
-                    transition-all duration-700
-                    group-hover:max-h-32
-                    group-hover:opacity-100
-                    mt-0 group-hover:mt-5
-                  "
-                >
-                  <p className="text-base leading-relaxed max-w-xs">
-                    {card.description}
-                  </p>
-                </div>
+        <div className='grid grid-cols-1 gap-x-6 gap-y-9 md:grid-cols-3 lg:gap-x-8'>
+          {values.map(item => (
+            <article key={item.title} className='min-w-0 border-b border-[#7a7346]/25 pb-6'>
+              <div className='overflow-hidden'>
+                <img
+                  src={item.image}
+                  alt=''
+                  loading='lazy'
+                  decoding='async'
+                  className='aspect-[4/3] w-full object-cover'
+                />
               </div>
-            </motion.div>
+
+              <h3 className='mt-5 font-serif text-2xl leading-snug text-[#3e4030]'>
+                {item.title}
+              </h3>
+
+              <p className='mt-3 text-base leading-[1.8] text-[#5e5b47]'>
+                {item.description}
+              </p>
+            </article>
           ))}
         </div>
       </div>

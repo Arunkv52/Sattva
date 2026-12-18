@@ -1,20 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 
-import {
-  Sheet,
-  SheetContent,
-  // SheetHeader,
-  // SheetTitle
-} from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 
-
-
-
-// New images add
 import usuireikiimg from '../../assets/new-classes/usui-reiki/image-1.jpg'
 import crystalimg from '../../assets/new-classes/crystal/image-1.jpg'
-import moneyreikiimg from '../../assets/new-classes/money-reiki/image-1.jpg'
-import sacredimg from '../../assets/new-classes/sacred-money/image-1.jpg'
 import bachimg from '../../assets/new-classes/bach-flower/image-1.jpg'
 import sigilimg from '../../assets/new-classes/sigil-course/image-1.jpg'
 import switchimg from '../../assets/new-classes/switchword-course/image-1.jpg'
@@ -23,32 +12,17 @@ import quiyinimg from '../../assets/new-classes/quinyin-healing/image-1.jpg'
 import shamanicimg from '../../assets/new-classes/shamanic-healing/image-1.jpg'
 import soundhealingimg from '../../assets/new-classes/sound-healing/sound-healing-1.jpg'
 import lamaferaimg from '../../assets/new-classes/ancient-therapy/image-1.jpg'
-
-
-
-
-
-
-
-
-
-
-
-import  ReikiHealing  from './ReikiHealing'
+import ReikiHealing from './ReikiHealing'
 import AngelHealing from './AngelHealing'
 import SoundHealing from './SoundHealing'
 import CrystalTherapy from './CrystalTherapy'
-import MoneyReiki from './MoneyReiki'
-import SacredGreen from './SacredGreen'
 import Bachflower from './Bachflower'
 import SigilCourse from './SigilCourse'
 import SwitchwordCourse from './SwitchwordCourse'
 import LamaFera from './LamaFera'
 import QuanyinHealing from './QuanyinHealing'
 import ShamanicHealing from './ShamanicHealing'
-
-
-
+import { Link } from 'react-router'
 
 interface Course {
   id: number
@@ -57,230 +31,224 @@ interface Course {
   duration: string
   desc: string
   image: string
-  component?: any
+  component?: ComponentType
 }
-
 const classes: Course[] = [
   {
     id: 1,
     title: 'Usui Reiki',
     level: 'Certified Course',
     duration: '',
-    desc: 'Learn the traditional Japanese healing technique that channels universal life energy for self-healing, emotional balance, and spiritual growth.',
+    desc: 'Explore the traditional Japanese Reiki practice, meditation and spiritual growth.',
     image: usuireikiimg,
-    component: ReikiHealing 
-
+    component: ReikiHealing
   },
-
   {
     id: 2,
     title: 'Crystal Therapy',
     level: 'Healing Course',
     duration: '',
-    desc: 'Join our Crystal Therapy Course and discover how crystal energy can transform your life while empowering you to help others on their healing journey.',
+    desc: 'Discover the traditional use of crystals and gemstones in holistic wellness and spiritual practices.',
     image: crystalimg,
     component: CrystalTherapy
   },
-
-  {
-    id: 3,
-    title: 'Money Reiki',
-    level: 'Prosperity Healing',
-    duration: '',
-    desc: 'Our Money Reiki Course empowers you to develop a healthier relationship with money while creating a foundation for long-term abundance and success.',
-    image: moneyreikiimg,
-    component: MoneyReiki
-
-  },
-
-  {
-    id: 4,
-    title: 'Sacred Green Money Reiki',
-    level: 'Advanced Healing',
-    duration: '',
-    desc: 'A specialized healing system that aligns your energy with abundance, success, and financial growth.',
-    image: sacredimg,
-    component: SacredGreen
-  },
-
   {
     id: 5,
     title: 'Bach Flower Therapy',
     level: 'Natural Healing',
     duration: '',
-    desc: 'Learn how flower remedies help restore emotional balance, reduce stress, and support overall mental wellbeing.',
+    desc: 'Explore flower essences and the traditions behind Bach Flower Therapy for personal reflection.',
     image: bachimg,
     component: Bachflower
   },
-
   {
     id: 6,
     title: 'Sigil Course',
     level: 'Manifestation Practice',
     duration: '',
-    desc: 'Transform your intentions into powerful symbols, unlock your inner potential, and create a life guided by purpose, clarity, and possibility',
+    desc: 'Create personal symbols that represent your intentions, goals and aspirations.',
     image: sigilimg,
     component: SigilCourse
   },
-
   {
     id: 7,
     title: 'Switchword Course',
     level: 'Mind Power',
     duration: '',
-    desc: 'Unlock the power of words, transform your mindset, and create a life filled with confidence, positivity, and limitless possibilities.',
+    desc: 'Explore intentional language and positive words as tools for mindful reflection.',
     image: switchimg,
     component: SwitchwordCourse
   },
-
   {
     id: 8,
     title: 'Angel Therapy',
     level: 'Spiritual Healing',
     duration: '',
-    desc: 'Connect with angelic guidance through healing techniques that promote peace, protection, and spiritual awareness.',
+    desc: 'Learn about angelic traditions, meditation, reflection and spiritual awareness.',
     image: angelimg,
     component: AngelHealing
   },
-
   {
     id: 9,
     title: 'Lama Fera',
     level: 'Energy Healing',
     duration: '',
-    desc: 'Experience the transformative power of Lama Fera, release energetic blockages, and awaken a deeper sense of peace, positivity, and spiritual connection.',
+    desc: 'Explore the traditional symbols and spiritual practices associated with Lama Fera.',
     image: lamaferaimg,
     component: LamaFera
   },
-
   {
     id: 10,
     title: 'Quanyin Healing',
     level: 'Divine Healing',
     duration: '',
-    desc: 'Open your heart to the energy of compassion, embrace forgiveness, and experience the healing power of love, peace, and spiritual awakening.',
+    desc: 'Discover the spiritual traditions of compassion, forgiveness and inner reflection.',
     image: quiyinimg,
     component: QuanyinHealing
   },
-
   {
     id: 11,
     title: 'Shamanic Healing',
     level: 'Ancient Wisdom',
     duration: '',
-    desc: 'Reconnect with your inner wisdom, embrace positive change, and experience a journey of healing, balance, and spiritual awakening through Shamanic Healing.',
+    desc: 'Explore nature, spiritual traditions and reflective practices for personal growth.',
     image: shamanicimg,
-    component : ShamanicHealing
+    component: ShamanicHealing
   },
-
   {
     id: 12,
     title: 'Sound Healing',
     level: 'Vibrational Therapy',
     duration: '',
-    desc: 'Experience healing through soothing sound frequencies that calm the mind, relax the body, and balance your energy.',
+    desc: 'Discover the use of sound and mindful listening in guided relaxation and spiritual exploration.',
     image: soundhealingimg,
     component: SoundHealing
   }
 ]
 
+const bookingUrl = 'https://calendar.app.google/Qx6jKM7bxUobEgBf8'
+
+const linkClass =
+  'break-words font-medium text-[#575337] underline underline-offset-4 hover:text-[#302f21] focus-visible:outline focus-visible:outline-offset-4'
+
+
 export default function Herosection () {
   const [selectedClass, setSelectedClass] = useState<Course | null>(null)
-
+  const lastTrigger = useRef<HTMLButtonElement | null>(null)
   const ActiveComponent = selectedClass?.component
 
   return (
     <>
-      <section className='bg-[#f4f3ef] py-50'>
-        <div className=' px-5 md:px-15'>
-          <div className='md:flex flex md:flex-row flex-col justify-start items-start md:gap-20 gap-20'>
-            {/* LEFT */}
-
-            <div className='md:sticky top-40 h-fit'>
-              <h2 className='text-5xl text-[#7c8140] mb-10'>
+      {/* Keep the original course thumbnails on the main services listing. */}
+      <section className='bg-[#f4f3ef] py-16 md:py-24'>
+        <div className='px-5 md:px-10'>
+          <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
+            <Link to='/' className={linkClass}>
+              Home
+            </Link>
+            <span aria-hidden='true' className='mx-2'>
+              /
+            </span>
+            <span aria-current='page'>Classes</span>
+          </nav>
+          <div className='grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16'>
+            <div className='lg:sticky lg:top-32'>
+              <h2 className='font-serif text-4xl leading-tight text-[#7c8140] md:text-5xl'>
                 Healing Services
               </h2>
-
-              <p className='text-2xl text-[#7c8140] mb-10'>
-                Restore. Release.
-                <span className='italic'> Reconnect.</span>
+              <p className='mt-6 font-serif text-2xl text-[#7c8140]'>
+                Restore. Release. <span className='italic'>Reconnect.</span>
               </p>
-
-              <p className='text-lg leading-relaxed text-[#7c8140]'>
-                Discover holistic healing experiences designed to support
-                emotional balance, inner clarity, relaxation, and energy
-                alignment.
+              <p className='mt-5 max-w-[45ch] text-base leading-relaxed text-[#5f6340] md:text-lg'>
+                Discover holistic experiences focused on relaxation, reflection,
+                spiritual awareness and personal growth.
               </p>
-
               <a
-                href='https://calendar.app.google/Qx6jKM7bxUobEgBf8'
+                href={bookingUrl}
                 target='_blank'
                 rel='noopener noreferrer'
+                className='mt-8 inline-flex items-center gap-4 rounded-full border border-[#7c8140] px-6 py-3 text-sm font-medium text-[#626632] hover:underline focus-visible:outline focus-visible:outline-offset-4'
               >
-                <button className='mt-10 underline text-[#7c8140] hover:cursor-pointer'>
-                  Consultation
-                </button>
+                Consultation <span aria-hidden='true'>↗</span>
               </a>
             </div>
 
-            {/* RIGHT */}
-
-            <div className='grid md:grid-cols-2 gap-10'>
+            <div className='grid gap-x-8 gap-y-10 sm:grid-cols-2'>
               {classes.map(item => (
-                <div
+                <button
                   key={item.id}
-                  onClick={() => setSelectedClass(item)}
-                  className='cursor-pointer'
+                  type='button'
+                  aria-haspopup='dialog'
+                  onClick={event => {
+                    lastTrigger.current = event.currentTarget
+                    setSelectedClass(item)
+                  }}
+                  className='group min-w-0 cursor-pointer border-b border-[#7c8140]/20 pb-7 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
                 >
-                  <div className='overflow-hidden'>
+                  <span className='block aspect-[4/5] overflow-hidden'>
                     <img
                       src={item.image}
-                      alt={item.title}
-                      className='w-full h-130 object-cover transition duration-700 hover:scale-105'
+                      alt=''
+                      loading='lazy'
+                      className='h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105'
                     />
-                  </div>
-
-                  <h3 className='mt-6 text-3xl text-[#7c8140]'>{item.title}</h3>
-
-
-                  <p className='mt-5 leading-8 text-[#7c8140]'>{item.desc}</p>
-                </div>
+                  </span>
+                  <span className='mt-5 block font-serif text-2xl leading-tight text-[#626632] md:text-3xl'>
+                    {item.title}
+                  </span>
+                  <span className='mt-3 block text-[15px] leading-relaxed text-[#5f6340] md:text-base'>
+                    {item.desc}
+                  </span>
+                  <span className='mt-5 inline-flex items-center gap-3 text-sm font-medium text-[#626632] group-hover:underline'>
+                    View course <span aria-hidden='true'>↗</span>
+                  </span>
+                </button>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dynamic Sheet */}
-
+      {/* One neutral reading surface for all course details. */}
       <Sheet
         open={selectedClass !== null}
         onOpenChange={open => {
           if (!open) setSelectedClass(null)
         }}
       >
-        <SheetContent className='w-full! sm:w-225! lg:w-275! max-w-none! overflow-y-auto'>
-          {' '}
-          
-          <div className='mt-0'>
-            {ActiveComponent ? (
-              <ActiveComponent />
-            ) : (
-              <div className='space-y-4'>
-                <img
-                  src={selectedClass?.image}
-                  alt={selectedClass?.title}
-                  className='w-full rounded-lg'
-                />
-
-                <p className='leading-8 text-gray-600'>{selectedClass?.desc}</p>
-
-                <p className='leading-8 text-gray-500'>
-                  Detailed information about this course will be available soon.
-                </p>
-              </div>
-            )}
-          </div>
+        <SheetContent
+          className='w-full! max-w-[1100px]! overflow-y-auto bg-white p-0 text-neutral-900'
+          aria-describedby={undefined}
+          onCloseAutoFocus={event => {
+            if (lastTrigger.current) {
+              event.preventDefault()
+              lastTrigger.current.focus()
+            }
+          }}
+        >
+          <SheetTitle className='sr-only'>
+            {selectedClass?.title ?? 'Course details'}
+          </SheetTitle>
+          {ActiveComponent ? (
+            <ActiveComponent />
+          ) : selectedClass ? (
+            <article className='mx-auto w-full max-w-[1040px] px-5 pb-12 pt-16 sm:px-8 lg:px-12'>
+              <h1 className='font-serif text-4xl tracking-tight md:text-5xl'>
+                {selectedClass.title}
+              </h1>
+              <p className='mt-6 max-w-[70ch] text-base leading-relaxed text-neutral-700'>
+                {selectedClass.desc}
+              </p>
+              <a
+                href={bookingUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mt-8 inline-flex rounded-full border border-neutral-800 px-6 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-offset-4'
+              >
+                Book a consultation
+              </a>
+            </article>
+          ) : null}
         </SheetContent>
       </Sheet>
     </>

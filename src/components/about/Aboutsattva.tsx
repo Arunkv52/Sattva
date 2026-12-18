@@ -1,68 +1,56 @@
-import { motion } from 'framer-motion'
+import { Link } from "react-router"
 
-export default function Aboutsattva () {
+const linkClass =
+  'break-words font-medium text-[#575337] underline underline-offset-4 hover:text-[#302f21] focus-visible:outline focus-visible:outline-offset-4'
+
+export default function Aboutsattva() {
   return (
-    <section className='relative bg-[#f5f5f3] overflow-hidden py-24 md:py-56'>
-      {/* Background Shape */}
-      <div className='absolute left-16 top-30 opacity-20 pointer-events-none'>
-        <svg width='400' height='340' viewBox='0 0 400 340' fill='none'>
-          <path
-            d='M207 0C228 25 267 20 282 49C296 77 281 112 299 136C317 160 355 164 367 193C380 225 357 257 328 273C298 290 260 289 233 307C204 325 187 359 156 338C125 317 132 271 108 250C84 228 29 237 11 203C-7 168 29 130 53 101C77 72 91 40 123 30C154 20 185 28 207 0Z'
-            fill='#D8D1DF'
-          />
-        </svg>
-      </div>
-
-      <div className='max-w-7xl mx-auto px-6 lg:px-12'>
-        <div className='grid lg:grid-cols-2 gap-20 items-start '>
-          {/* Left Side */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className='relative'
-          >
-            <h2 className='text-[#7E7A34] font-light leading-none '>
-              <span className='block text-5xl md:text-6xl lg:text-7xl'>
-                Welcome to{' '}
-                <span className='italic font-serif'>Sattva Holistics.</span>
+    <section className='bg-[#f7f6f2] px-5 pb-12 pt-14 sm:px-8 md:pb-16 md:pt-24 md:px-10'>
+      <div className=''>
+        <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
+            <Link to='/' className={linkClass}>Home</Link>
+            <span aria-hidden='true' className='mx-2'>/</span>
+            <span aria-current='page'>About us</span>
+          </nav>
+        <div className='flex flex-col gap-8 lg:flex-row lg:items-end lg:gap-16'>
+          <div className='min-w-0 lg:flex-1'>
+            <h1 className='font-serif text-[clamp(2.75rem,5.8vw,6rem)] font-normal leading-[1.04] tracking-[-0.04em] text-[#3e4030]'>
+              Welcome to
+              <span className='block italic text-[#7a7346]'>
+                Sattva Holistics.
               </span>
-            </h2>
+            </h1>
 
-            <p className='mt-8 text-[#7E7A34] text-3xl md:text-2xl font-light text-right max-w-md'>
-              A space to <span className='italic font-serif'>connect</span>
+            <p className='mt-5 font-serif text-2xl italic leading-snug text-[#7a7346] md:text-3xl'>
+              A space to reconnect.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Right Side */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-            viewport={{ once: true }}
-            className='max-w-2xl'
-          >
-            <div className='space-y-5 text-[#7E7A34] text-lg md:text-base leading-relaxed font-light'>
-              <p>
-                At Sattva Holistics, we believe true wellness begins from
-                within. Our space is created to help you slow down, breathe
-                deeply, and reconnect with your body, mind, and inner self.
-              </p>
+          <div className='min-w-0 max-w-[62ch] space-y-5 text-base leading-[1.85] text-[#5e5b47] md:text-lg lg:flex-1'>
+            <p>
+              At Sattva Holistics, we believe wellness begins with awareness.
+              Our space invites you to slow down, breathe deeply and reconnect
+              with yourself through mindful and meaningful practices.
+            </p>
 
-              <p>
-                Through yoga, mindful movement, and holistic healing practices,
-                we support individuals in building balance, improving wellbeing,
-                and creating meaningful daily rituals.
-              </p>
+            <p>
+              Through yoga, mindful movement, restorative practices and
+              spiritual exploration, we encourage a balanced approach to
+              everyday living and personal growth.
+            </p>
 
-              <p>
-                Come to move. Come to restore. Come to heal. Whether you are
-                beginning your wellness journey or continuing your practice,
-                Sattva Holistics welcomes you exactly as you are.
-              </p>
-            </div>
-          </motion.div>
+            <p>
+              Whether you're beginning your wellness journey or continuing an
+              existing practice, our online and in-person classes offer a
+              welcoming space to explore at your own pace.
+            </p>
+          </div>
+        </div>
+
+        <div className='mt-10 border-t border-[#7a7346]/25 pt-6 md:mt-14'>
+          <p className='max-w-3xl font-serif text-xl italic leading-relaxed text-[#625d45] md:text-2xl'>
+            Wellness is not a destination; it is a way of living.
+          </p>
         </div>
       </div>
     </section>

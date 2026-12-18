@@ -4,37 +4,20 @@ import OfferingsSection from '../home/OfferingsSection'
 import WelcomeSection from '../home/WelcomeSection'
 import About from '../home/About'
 
+import ConsultationSection from '../home/ConsultationSection'
 
 const Home = () => {
   return (
     <>
       <Header />
-      {/* About */}
-      <section className='md:py-10 md:px-3'>
-       <OfferingsSection />
-      </section>
-     
-       {/* Welcome */}
-      <section>
-        <WelcomeSection />
-      </section>
+      <OfferingsSection />
+      <WelcomeSection />
+      <About />
 
-      
-      {/* About */}
-      <section>
-        <About/>
-      </section>
-     
-
-     {/* Footer */}
-     <Footer />
-
-
+      <ConsultationSection />
+      <Footer />
     </>
   )
 }
 
 export default Home
-
-
-

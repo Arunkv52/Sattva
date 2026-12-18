@@ -1,86 +1,5 @@
-import React from 'react'
 
-type RingMarkProps = {
-  size?: number
-  className?: string
-  animate?: boolean
-}
-
-const RingMark: React.FC<RingMarkProps> = ({
-  size = 96,
-  className = '',
-  animate = false
-}) => (
-  <svg
-    viewBox='0 0 100 100'
-    width={size}
-    height={size}
-    aria-hidden='true'
-    className={className}
-  >
-    <circle cx='50' cy='50' r='4.5' fill='#E8B454' />
-    {[16, 28, 40].map((r, i) => (
-      <circle
-        key={r}
-        cx='50'
-        cy='50'
-        r={r}
-        fill='none'
-        stroke={i === 2 ? '#D9876F' : '#E8B454'}
-        strokeWidth='1'
-        opacity={0.55 - i * 0.13}
-        className={
-          animate
-            ? 'motion-safe:animate-[ringPulse_4.5s_ease-out_infinite]'
-            : ''
-        }
-        style={animate ? { animationDelay: `${i * 0.9}s` } : undefined}
-      />
-    ))}
-  </svg>
-)
-
-const RingBullet: React.FC = () => (
-  <span className='relative mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center'>
-    <span className='absolute h-4 w-4 rounded-full border border-[#E8B454]/45' />
-    <span className='h-1.5 w-1.5 rounded-full bg-[#E8B454]' />
-  </span>
-)
-
-// const SectionEyebrow: React.FC<{ children: React.ReactNode }> = ({
-//   children
-// }) => (
-//   <p className='mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#E8B454]'>
-//     {children}
-//   </p>
-// )
-
-const ListItem: React.FC<{ text: string; muted?: boolean }> = ({
-  text,
-  muted = false
-}) => (
-  <div className='flex items-start gap-3'>
-    <RingBullet />
-    <span
-      className={`text-[15px] leading-relaxed md:text-base ${
-        muted ? 'text-[#B9A8C9]' : 'text-[#000000]'
-      }`}
-    >
-      {text}
-    </span>
-  </div>
-)
-
-const SectionTitle: React.FC<{
-  children: React.ReactNode
-  className?: string
-}> = ({ children, className = '' }) => (
-  <h2
-    className={`font-serif text-3xl leading-tight md:text-4xl text-[] ${className}`}
-  >
-    {children}
-  </h2>
-)
+import type { ReactNode } from 'react'
 
 const learn = [
   'Introduction to Usui Reiki and its principles',
@@ -125,186 +44,396 @@ const why = [
   'Online and Offline training options'
 ]
 
-const pageBg = 'bg-[#ebebeb] text-[#000000]'
-const sectionContainer = 'mx-auto max-w-6xl px-6 md:px-10'
-const sectionSpace = 'py-20 md:py-28'
-const borderSoft = 'border-t border-white/10'
-const cardClass =
-  'rounded-2xl border border-white/10 bg-[#000] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#E8B454]/45'
-const chipClass =
-  'rounded-full border border-black/20 px-5 py-3 text-sm text-[#F5ECDF] transition duration-300 hover:-translate-y-0.5 hover:border-[#E8B454]/45 md:text-[15px]'
+/* --------------------------------
+   Reusable Section Component
+-------------------------------- */
 
-export default function SattvaReiki () {
+type SectionProps = {
+  number: string
+  label: string
+  title: string
+  children: ReactNode
+  id?: string
+}
+
+const Section = ({
+  number,
+  label,
+  title,
+  children,
+  id
+}: SectionProps) => {
   return (
-    <div className={`${pageBg} min-h-screen w-full antialiased`}>
-      <style>{`
-  
+    <section
+      id={id}
+      className='border-t border-black/15 py-10 md:py-14 scroll-mt-6'
+    >
+      <div className='mb-8 md:mb-10'>
+        <div className='flex items-center gap-3 mb-4'>
+          <span className='text-xs tabular-nums text-neutral-500'>
+            {number}
+          </span>
 
-        @keyframes ringPulse {
-          0% { transform: scale(0.85); opacity: 0.65; }
-          70% { transform: scale(1.18); opacity: 0; }
-          100% { transform: scale(1.18); opacity: 0; }
-        }
+          <span className='w-6 h-px bg-black/25' />
 
-        @keyframes rise {
-          from { opacity: 0; transform: translateY(14px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        .rise {
-          animation: rise 0.8s ease both;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .rise {
-            animation: none;
-          }
-        }
-      `}</style>
-
-      <section className='relative mx-auto max-w-full overflow-hidden px-6 pb-24 pt-10 md:px-10 md:pb-32 md:pt-16'>
-        <div className='pointer-events-none absolute -right-24 top-0 opacity-90 md:-right-10 md:-top-10'>
-          <RingMark size={420} animate className='opacity-30' />
+          <span className='text-[11px] md:text-xs uppercase tracking-[0.18em] text-neutral-500'>
+            {label}
+          </span>
         </div>
 
-        <div className='relative max-w-full rise'>
-          
-          <h1 className='font-serif text-[2.6rem] leading-[1.08] tracking-tight md:text-5xl'>
-            Usui Reiki
-            <span className='mt-2 block italic text-[#E8B454]'>
-              the power of universal life energy
-            </span>
-          </h1>
+        <h2 className='font-serif text-3xl md:text-4xl font-normal leading-tight tracking-tight text-neutral-900'>
+          {title}
+        </h2>
+      </div>
 
-          <p className='mt-7 text-base leading-relaxed text-black md:text-base'>
-            A traditional Japanese energy healing practice that promotes
-            physical, emotional, mental, and spiritual well-being. This course
-            introduces you to the principles of Reiki and teaches you how to
-            channel universal life energy for self-healing and to support the
-            healing of others.
+      {children}
+    </section>
+  )
+}
+
+/* --------------------------------
+   Reusable Numbered List
+-------------------------------- */
+
+type NumberedListProps = {
+  items: string[]
+}
+
+const NumberedList = ({
+  items
+}: NumberedListProps) => {
+  return (
+    <ol className='grid grid-cols-1 md:grid-cols-2 md:gap-x-10'>
+      {items.map((item, index) => (
+        <li
+          key={item}
+          className='flex items-start gap-4 border-b border-black/10 py-5'
+        >
+          <span className='shrink-0 text-xs tabular-nums text-neutral-500 pt-1'>
+            {String(index + 1).padStart(2, '0')}
+          </span>
+
+          <p className='text-[15px] md:text-base leading-relaxed text-neutral-700'>
+            {item}
           </p>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
-          <p className='mt-4 text-base leading-relaxed text-black md:text-base'>
-            Whether you're beginning your healing journey or deepening an
-            existing practice, Usui Reiki offers practical techniques for inner
-            peace, balance, and positive energy in everyday life.
-          </p>
+/* --------------------------------
+   Reusable Arrow
+-------------------------------- */
 
-          <div className='mt-10 flex flex-wrap items-center gap-4'>
-            <a
-              href='#enroll'
-              className='rounded-full bg-[#E8B454] px-7 py-3.5 text-sm font-medium text-[#2F2140] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(232,180,84,0.45)] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E8B454]'
-            >
-              Consultation
-            </a>
-          </div>
-        </div>
-      </section>
+const Arrow = () => (
+  <svg
+    width='17'
+    height='17'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='1.5'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    aria-hidden='true'
+    className='transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+  >
+    <path d='M7 17L17 7' />
+    <path d='M7 7H17V17' />
+  </svg>
+)
 
-      <section className={`${borderSoft} bg-[#1C939E]`}>
-        <div className={`${sectionContainer} ${sectionSpace}`}>
-          <div className='grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16'>
-            <div>
-              <p className='py-2 text-white'>Course Overview</p>
-              <SectionTitle className='text-white'>Practical training, held with care</SectionTitle>
-            </div>
+/* --------------------------------
+   Reusable Button
+-------------------------------- */
 
-            <p className='text-base leading-relaxed text-white md:text-base'>
-              Our Usui Reiki training combines traditional teachings with guided
-              practical sessions, helping you build confidence in using Reiki
-              safely and effectively. You'll gain hands-on experience in energy
-              healing, meditation, and chakra balancing, learning to weave Reiki
-              into daily life rather than leaving it on a cushion.
+type ButtonProps = {
+  title: string
+  href: string
+}
+
+const OutlineButton = ({
+  title,
+  href
+}: ButtonProps) => {
+  return (
+    <a
+      href={href}
+      className='group inline-flex w-fit items-center justify-center gap-6 rounded-full border border-neutral-800 px-6 py-3.5 text-sm font-medium text-neutral-900 transition-all duration-300 hover:border-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+    >
+      {title}
+      <Arrow />
+    </a>
+  )
+}
+
+/* --------------------------------
+   Main Course Component
+-------------------------------- */
+
+export default function SattvaReiki() {
+  return (
+    <article className='w-full min-h-screen text-neutral-900 antialiased'>
+
+      <div className='mx-auto w-full max-w-[1120px] px-6 sm:px-8 lg:px-12'>
+
+        {/* =========================
+            HERO SECTION
+        ========================= */}
+
+        <header className='pt-12 pb-12 md:pt-16 md:pb-16'>
+
+          <div className='flex items-center gap-3 mb-8'>
+            <span className='w-7 h-px bg-black/30' />
+
+            <p className='text-[11px] md:text-xs uppercase tracking-[0.2em] text-neutral-500'>
+              Sattva Holistics / Healing Services
             </p>
           </div>
-        </div>
-      </section>
 
-      <section
-        id='learn'
-        className={`${sectionContainer} ${sectionSpace} text-black`}
-      >
-        <div className='mb-14 flex items-end justify-between gap-6'>
-          <div>
-            <p className='py-2'>Curriculum</p>
-            <SectionTitle>What you'll learn</SectionTitle>
+          <h1 className='font-serif text-[clamp(3.5rem,6vw,5.5rem)] font-normal leading-[1.05] tracking-[-0.04em]'>
+            Usui Reiki
+          </h1>
+
+          <p className='mt-4 font-serif italic text-2xl md:text-4xl leading-tight text-neutral-600'>
+            The power of universal life energy
+          </p>
+
+          <div className='mt-8 max-w-3xl space-y-5 text-[15px] md:text-base leading-[1.85] text-neutral-700'>
+
+            <p>
+              A traditional Japanese energy healing practice
+              that promotes physical, emotional, mental,
+              and spiritual well-being. This course
+              introduces you to the principles of Reiki
+              and teaches you how to channel universal
+              life energy for self-healing and to support
+              the healing of others.
+            </p>
+
+            <p>
+              Whether you're beginning your healing journey
+              or deepening an existing practice, Usui Reiki
+              offers practical techniques for inner peace,
+              balance, and positive energy in everyday life.
+            </p>
+
           </div>
 
-          <RingMark size={54} className='hidden opacity-70 md:block' />
-        </div>
+          <div className='mt-9 flex flex-wrap items-center gap-x-6 gap-y-4'>
+            <OutlineButton
+              title='Book a Consultation'
+              href='#enroll'
+            />
 
-        <div className='grid gap-x-10 gap-y-6 md:grid-cols-2'>
-          {learn.map(item => (
-            <ListItem key={item} text={item} />
-          ))}
-        </div>
-      </section>
+            <div className='flex items-center gap-2 text-sm text-neutral-500'>
+              <span className='h-1.5 w-1.5 rounded-full border border-neutral-500' />
+              Online & Offline Training
+            </div>
+          </div>
 
-      <section className={`${borderSoft} bg-[#1C939E]`}>
-        <div className={`${sectionContainer} ${sectionSpace}`}>
-          <p className='py-2'>Benefits of Usui Reiki</p>
-          <SectionTitle className='mb-14'>
-            What practice makes room for
-          </SectionTitle>
+        </header>
 
-          <div className='grid gap-x-10 gap-y-6 md:grid-cols-2'>
+        {/* =========================
+            COURSE OVERVIEW
+        ========================= */}
+
+        <section className='border-t border-black/15 py-10 md:py-14'>
+
+          <div className='grid grid-cols-1 gap-6 md:grid-cols-[0.9fr_1.1fr] md:gap-12'>
+
+            <div>
+              <div className='flex items-center gap-3 mb-4'>
+                <span className='text-xs text-neutral-500'>
+                  01
+                </span>
+
+                <span className='w-6 h-px bg-black/25' />
+
+                <span className='text-[11px] md:text-xs uppercase tracking-[0.18em] text-neutral-500'>
+                  Course Overview
+                </span>
+              </div>
+
+              <h2 className='font-serif text-3xl md:text-4xl leading-tight tracking-tight'>
+                Practical training,
+                <span className='block italic text-neutral-600'>
+                  held with care.
+                </span>
+              </h2>
+            </div>
+
+            <p className='text-[15px] md:text-base leading-[1.85] text-neutral-700 md:pt-9'>
+              Our Usui Reiki training combines traditional
+              teachings with guided practical sessions,
+              helping you build confidence in using Reiki
+              safely and effectively. You'll gain hands-on
+              experience in energy healing, meditation,
+              and chakra balancing, learning to weave
+              Reiki into daily life rather than leaving
+              it on a cushion.
+            </p>
+
+          </div>
+
+        </section>
+
+        {/* =========================
+            CURRICULUM
+        ========================= */}
+
+        <Section
+          id='learn'
+          number='02'
+          label='Curriculum'
+          title="What you'll learn"
+        >
+          <NumberedList items={learn} />
+        </Section>
+
+        {/* =========================
+            BENEFITS
+        ========================= */}
+
+        <Section
+          number='03'
+          label='Benefits of Usui Reiki'
+          title='What practice makes room for'
+        >
+          <ul className='grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5'>
+
             {benefits.map(item => (
-              <ListItem key={item} text={item} />
-            ))}
-          </div>
-        </div>
-      </section>
+              <li
+                key={item}
+                className='flex items-start gap-4'
+              >
+                <span
+                  aria-hidden='true'
+                  className='mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full border border-neutral-600'
+                />
 
-      <section className={`${sectionContainer} ${sectionSpace} bg-[#e9e9ea] `}>
-        <p className='py-2'>Who Can Join?</p>
-        <SectionTitle className='mb-12'>
-          This course is suitable for
-        </SectionTitle>
-
-        <div className='flex flex-wrap gap-3 '>
-          {who.map(item => (
-            <span key={item} className={`${chipClass} text-black`}>
-              {item}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section className={`${borderSoft} bg-[#083326]`}>
-        <div className={`${sectionContainer} ${sectionSpace}`}>
-          <p className='py-2 text-white'>Why Learn With Sattva Holistics?</p>
-          <SectionTitle className='mb-14 text-white'>
-            Training built around the student
-          </SectionTitle>
-
-          <div className='grid gap-5 sm:grid-cols-2 lg:grid-cols-4'>
-            {why.map(item => (
-              <div key={item} className={cardClass}>
-                <RingMark size={28} className='mb-5 opacity-80' />
-                <p className='text-[15px] leading-snug text-[#F5ECDF]'>
+                <p className='text-[15px] md:text-base leading-relaxed text-neutral-700'>
                   {item}
                 </p>
-              </div>
+              </li>
             ))}
+
+          </ul>
+        </Section>
+
+        {/* =========================
+            WHO CAN JOIN
+        ========================= */}
+
+        <Section
+          number='04'
+          label='Who Can Join?'
+          title='This course is suitable for'
+        >
+          <ul className='flex flex-wrap gap-3'>
+
+            {who.map(item => (
+              <li
+                key={item}
+                className='rounded-full border border-black/20 px-5 py-3 text-sm leading-relaxed text-neutral-700'
+              >
+                {item}
+              </li>
+            ))}
+
+          </ul>
+        </Section>
+
+        {/* =========================
+            WHY SATTVA HOLISTICS
+        ========================= */}
+
+        <Section
+          number='05'
+          label='Why Sattva Holistics?'
+          title='Training built around the student'
+        >
+          <ul className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+
+            {why.map((item, index) => (
+              <li
+                key={item}
+                className='flex min-h-[120px] flex-col justify-between gap-6 rounded-lg border border-black/15 p-5 md:p-6 transition-colors duration-300 hover:border-black/40'
+              >
+                <span className='text-xs tabular-nums text-neutral-500'>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <p className='text-[15px] md:text-base leading-relaxed text-neutral-800'>
+                  {item}
+                </p>
+              </li>
+            ))}
+
+          </ul>
+        </Section>
+
+        {/* =========================
+            CONCLUSION & ENROLLMENT
+        ========================= */}
+
+        <section
+          id='enroll'
+          className='border-t border-black/15 py-14 md:py-20 scroll-mt-6'
+        >
+          <div className='mx-auto max-w-3xl text-center'>
+
+            <div className='flex items-center justify-center gap-3 mb-6'>
+              <span className='w-6 h-px bg-black/25' />
+
+              <p className='text-[11px] md:text-xs uppercase tracking-[0.2em] text-neutral-500'>
+                Begin Your Journey
+              </p>
+
+              <span className='w-6 h-px bg-black/25' />
+            </div>
+
+            <h2 className='font-serif text-3xl md:text-5xl leading-tight tracking-tight'>
+              A journey towards
+              <span className='block italic text-neutral-600'>
+                balance and awareness.
+              </span>
+            </h2>
+
+            <p className='mt-6 text-[15px] md:text-base leading-[1.85] text-neutral-700'>
+              By the end of this course, you'll have
+              the knowledge and confidence to practice
+              Reiki for yourself and others — creating
+              greater balance, relaxation, and well-being
+              as your journey of personal and spiritual
+              growth continues.
+            </p>
+
+            <div className='mt-8 flex justify-center'>
+              <OutlineButton
+                title='Book a Session'
+                href='/contact-us'
+              />
+            </div>
+
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className='relative mx-auto max-w-full overflow-hidden px-6 py-24 md:px-10 md:py-32'>
-        <div className='relative mx-auto max-w-full text-left'>
-          <p className='py-2'>Conclusion</p>
-          <p className='font-serif text-2xl leading-snug text-black md:text-2xl'>
-            By the end of this course, you'll have the knowledge and confidence
-            to practice Reiki for yourself and others — creating greater
-            balance, relaxation, and well-being as your journey of personal and
-            spiritual growth continues.
+        {/* =========================
+            WELLNESS DISCLAIMER
+        ========================= */}
+
+        <aside className='border-t border-black/15 py-6'>
+          <p className='text-xs leading-relaxed text-neutral-500'>
+            Reiki is a complementary wellness practice.
+            It is not a substitute for professional
+            medical advice, diagnosis or treatment.
+            Individual experiences may vary.
           </p>
-          <a href='#enroll' className='inline-flex items-center gap-2 rounded-full bg-[#E8B454] px-8 py-3.5 text-sm font-medium tracking-wide text-[#1C1206] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_rgba(232,180,84,0.55)] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E8B454] mt-10'>
-            Book a Session
-          </a>
-        </div>
-      </section>
+        </aside>
 
-    </div>
+      </div>
+    </article>
   )
 }

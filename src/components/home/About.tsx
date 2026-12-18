@@ -1,64 +1,36 @@
-const About = () => {
+import { Link } from 'react-router'
+
+export default function About() {
   return (
-    <section className='relative overflow-hidden  min-h-screen flex items-center'>
-      {/* Decorative Curves */}
-      <svg
-        className='absolute inset-0 w-full h-full pointer-events-none'
-        viewBox='0 0 1920 1080'
-        preserveAspectRatio='none'
-      >
-        <path
-          d='M20 60 C300 -100 900 100 1300 0'
-          fill='none'
-          stroke='#f0b9a8'
-          strokeWidth='1'
-        />
+    <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
+      <div className='flex flex-col gap-8 border-y border-[#7a7346]/25 py-12 md:py-16 lg:flex-row lg:items-center lg:gap-20'>
+        <div className='min-w-0 lg:flex-1'>
+          <h2 className='font-serif text-[clamp(2.65rem,5.5vw,5.8rem)] font-normal leading-[1.07] tracking-[-0.04em] text-[#3e4030]'>
+            Heal naturally.
+            <span className='block italic text-[#7a7346]'>
+              Live mindfully.
+            </span>
+          </h2>
+        </div>
 
-        <path
-          d='M1320 0 C1380 220 1350 360 1200 560'
-          fill='none'
-          stroke='#f0b9a8'
-          strokeWidth='1'
-        />
-      </svg>
-
-      <div className='container mx-auto px-6 md:px-5 md:py-20 py-0 relative z-10'>
-        <div className='grid lg:grid-cols-2 gap-16 items-start'>
-          {/* Left Heading */}
-          <div>
-            <h2
-              className='
-                text-[#2f2525]
-                font-serif
-                uppercase
-                leading-[0.9]
-                text-5xl
-                md:text-7xl
-                tracking-tight
-              '
-            >
-              Heal Naturally.
-              <br />
-              Live Mindfully.
-            </h2>
-          </div>
-
-          {/* Right Content */}
-          <div className='grid md:grid-cols-2 gap-10 lg:gap-16 lg:pt-64'>
-            <p className='text-[#403838] text-lg leading-relaxed'>
-              Our therapy sessions combine holistic techniques that support
-              relaxation, emotional balance, recovery, and overall wellbeing.
-            </p>
-
-            <p className='text-[#403838] text-lg leading-relaxed'>
-              Whether you seek stress relief, deeper relaxation, or mindful
-              healing, our approach supports your unique journey.
-            </p>
-          </div>
+        <div className='max-w-xl space-y-5 text-base leading-[1.8] text-[#5e5b47] md:text-lg lg:flex-1'>
+          <p>
+            At Sattva Holistics, wellbeing is a personal journey. We bring
+            together mindful movement, restorative practices and spiritual
+            exploration in a compassionate learning environment.
+          </p>
+          <p>
+            Our approach makes space for reflection, relaxation and personal
+            growth, encouraging you to reconnect with yourself at your own pace.
+          </p>
+          <Link
+            to='/about-us'
+            className='inline-flex items-center gap-3 border-b border-current pb-1 text-sm font-medium text-[#575337] focus-visible:outline focus-visible:outline-offset-4'
+          >
+            Discover Our Approach <span aria-hidden='true'>↗</span>
+          </Link>
         </div>
       </div>
     </section>
   )
 }
-
-export default About

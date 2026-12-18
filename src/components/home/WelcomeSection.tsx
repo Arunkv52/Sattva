@@ -1,133 +1,114 @@
-import { useState } from "react";
+import { useState } from 'react'
+import { Link } from 'react-router'
 
-import Space1 from "../../assets/home/online-cls.jpg";
-import Space2 from "../../assets/home/healing-theraphy-cls.jpg";
-import Space3 from "../../assets/home/yoga-studio.jpg";
+import OnlineImg from '../../assets/home/online-cls.jpg'
+import TherapyImg from '../../assets/home/healing-theraphy-cls.jpg'
+import StudioImg from '../../assets/home/yoga-studio.jpg'
 
 const spaces = [
   {
-    title: "Online Class",
-    image: Space1,
+    title: 'Online Classes',
+    description: 'Explore classes from wherever you feel comfortable.',
+    image: OnlineImg,
+    alt: 'A group taking part in a guided wellness practice'
   },
   {
-    title: "Healing Theraphy Clases",
-    image: Space2,
+    title: 'Healing Therapy Classes',
+    description: 'Learn about our guided holistic and spiritual practices.',
+    image: TherapyImg,
+    alt: 'A setting for holistic wellness and healing practices'
   },
   {
-    title: "Yoga + Theraphy Studios",
-    image: Space3,
-  },
-];
+    title: 'Yoga & Therapy Studio',
+    description: 'Discover a space for mindful movement and in-person practice.',
+    image: StudioImg,
+    alt: 'A studio space for mindful movement and wellness classes'
+  }
+]
 
-const WelcomeSection = () => {
-  const [activeImage, setActiveImage] = useState(spaces[0].image);
+export default function WelcomeSection() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeSpace = spaces[activeIndex]
 
   return (
-    <section className="bg-[#f7f6f2] px-5 md:px-5 py-16">
+    <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
+      <div className='border-t border-[#7a7346]/25 pt-10 md:pt-14'>
+        <h2 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
+          Choose your <span className='italic text-[#7a7346]'>way to learn.</span>
+        </h2>
 
-      {/* Heading */}
-      <h2
-        className="mb-12 text-5xl md:text-5xl
-        text-[#7b7f35] font-light"
-      >
-       Choose Your <span className="italic">Course!
-        </span>
-      </h2>
+        <div className='mt-8 grid min-w-0 gap-8 lg:mt-11 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14'>
 
-      <div className="grid lg:grid-cols-[2fr_1fr] gap-10">
+          {/* Selected class photograph */}
+          <figure className='min-w-0'>
+            <div className='overflow-hidden'>
+              <img
+                src={activeSpace.image}
+                alt={activeSpace.alt}
+                loading='lazy'
+                decoding='async'
+                className='aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[4/3]'
+              />
+            </div>
+            <figcaption className='mt-3 text-sm text-[#625d45]' aria-live='polite'>
+              {activeSpace.title}
+            </figcaption>
+          </figure>
 
-        {/* Left Image */}
-        <div
-          className="
-          relative
-          overflow-hidden
-          aspect-4/3
-          "
-        >
-          <img
-            key={activeImage}
-            src={activeImage}
-            alt="space"
-            className="
-            w-full
-            h-full
-            object-cover
-            animate-fade"
-          />
-        </div>
+          {/* Click or hover to explore */}
+          <div className='min-w-0'>
+            <h3 className='font-serif text-2xl leading-tight text-[#3e4030] sm:text-3xl'>
+              A practice that fits your life.
+            </h3>
+            <p className='mt-4 max-w-[50ch] text-base leading-relaxed text-[#5e5b47]'>
+              Find a welcoming way to begin, slow down and reconnect. Explore
+              the learning formats below.
+            </p>
 
-        {/* Right Content */}
-        <div className="flex flex-col">
+            <div className='mt-7 border-t border-[#7a7346]/30' role='group' aria-label='Choose a learning format'>
+              {spaces.map((item, index) => {
+                const isActive = activeIndex === index
 
-          <h3 className="text-4xl md:text-4xl text-[#7b7f35]">
-            Our Space.
-          </h3>
-
-          <p
-            className="mt-8 mb-12
-            text-lg
-            leading-6
-            text-[#7b7f35]"
-          >
-           A peaceful environment designed to help you slow down, breathe deeply, and reconnect.
-          </p>
-
-          <div className="border-t border-[#7b7f35]/40">
-
-            {spaces.map((item) => (
-              <button
-                key={item.title}
-                onMouseEnter={() =>
-                  setActiveImage(item.image)
-                }
-                className="
-                group
-                w-full
-                py-8
-                text-left
-                border-b
-                border-[#7b7f35]/40
-                transition"
-              >
-
-                <div
-                  className="
-                  flex
-                  justify-between
-                  items-center"
-                >
-
-                  <span
-                    className="
-                    text-base
-                    text-[#7b7f35]
-                    group-hover:translate-x-2
-                    duration-500"
+                return (
+                  <button
+                    key={item.title}
+                    type='button'
+                    aria-pressed={isActive}
+                    onClick={() => setActiveIndex(index)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    className={
+                      'group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#7a7346]/30 px-1 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ' +
+                      (isActive ? 'text-[#3e4030]' : 'text-[#625d45]')
+                    }
                   >
-                    {item.title}
-                  </span>
+                    <span className='min-w-0'>
+                      <span className={'block font-serif text-xl leading-snug md:text-2xl ' + (isActive ? 'underline decoration-[#7a7346]/50 underline-offset-4' : '')}>
+                        {item.title}
+                      </span>
+                      <span className='mt-2 block text-sm leading-relaxed text-[#5e5b47]'>
+                        {item.description}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden='true'
+                      className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7a7346]/40 transition-colors ' + (isActive ? 'bg-[#575337] text-white' : 'text-[#575337]')}
+                    >
+                      {isActive ? '↗' : '→'}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
 
-                  <span
-                    className="
-                    w-0
-                    h-0.5
-                    bg-[#7b7f35]
-                    group-hover:w-16
-                    duration-500"
-                  />
-
-                </div>
-
-              </button>
-            ))}
-
+            <Link
+              to='/classes'
+              className='mt-7 inline-flex items-center gap-3  pb-1 text-sm font-medium text-[#575337] focus-visible:outline focus-visible:outline-offset-4'
+            >
+              Explore All Classes <span aria-hidden='true'>↗</span>
+            </Link>
           </div>
-
         </div>
-
       </div>
     </section>
-  );
-};
-
-export default WelcomeSection;
+  )
+}

@@ -1,82 +1,191 @@
 import { Link } from 'react-router'
-import Social from './data/SocialLinks'
+
 import Noise from './Noise'
 
+const quickLinks = [
+  { title: 'Home', path: '/' },
+  { title: 'About Us', path: '/about-us' },
+  { title: 'Our Classes', path: '/classes' },
+  { title: 'Contact Us', path: '/contact-us' }
+]
+
+const policyLinks = [
+  {
+    title: 'Privacy Policy',
+    path: '/privacy-policy'
+  },
+  {
+    title: 'Terms & Conditions',
+    path: '/terms-and-conditions'
+  },
+  {
+    title: 'Refund & Cancellation',
+    path: '/refund-cancellation-policy'
+  },
+  {
+    title: 'Service Delivery Policy',
+    path: '/service-delivery-policy'
+  },
+  {
+    title: 'Health & Wellness Disclaimer',
+    path: '/disclaimer'
+  }
+]
+
+const SocialLinks = [
+  {
+    title: 'Facebook',
+    link: 'https://www.facebook.com/p/Sattva-Holistics-61594834206579/'
+  },
+  {
+    title: 'Instagram',
+    link: 'https://www.instagram.com/sattvaholistic/'
+  },
+  {
+    title: 'Youtube',
+    link: 'https://www.youtube.com/@sattvaholistics'
+  }
+]
 
 const Footer = () => {
   return (
-    <>
-      <footer className='bg-[#f2f2f2] md:py-8 py-5 md:px-8 px-5'>
-        <Noise
-          patternSize={160}
-          patternScaleX={1.9}
-          patternScaleY={1.9}
-          patternRefreshInterval={2}
-          patternAlpha={10}
-        />
+    <footer className='relative bg-[#f2f2f2] md:py-12 py-8 md:px-8 px-5 overflow-hidden'>
+      <Noise
+        patternSize={160}
+        patternScaleX={1.9}
+        patternScaleY={1.9}
+        patternRefreshInterval={2}
+        patternAlpha={10}
+      />
 
-        <div className='footer-bottom md:flex justify-between items-start mt-15'>
-          <div className='md:w-1/2 w-full'>
-            <div className='md:w-[50%] w-full'>
-              <p className='text-[#7a7346] md:text-md text-lg md:leading-4 leading-6'>
-                At Sattva Holistics, we guide you toward inner peace, emotional
-                wellbeing, and energetic balance. Our healing-centered approach
-                supports personal transformation and conscious living in a
-                compassionate, uplifting environment.
-              </p>
-            </div>
-          </div>
-          {/* Social Links section */}
-          <div className='md:w-1/2 w-full'>
-            <div className='md:grid md:grid-cols-2 grid grid-cols-1'>
-              <div className='w-full flex flex-col justify-between items-start md:pt-0 pt-10'>
-                <div className='md:text-base text-lg text-[#7a7346] md:pb-2 pb-10'>
-                  <ul>
-                    <li>admin@sattvaholistics.com</li>
-                    <li>+91 99940 53595</li>
-                  </ul>
-                </div>
-              </div>
-              <div className='md:flex flex justify-start items-start gap-5 cursor-pointer'>
-                {Social.map(iitem => (
-                  <>
-                    <div>
-                      <p className='md:text-base text-lg text-[#7a7346]'>
-                        {iitem.title}
-                      </p>
-                    </div>
-                  </>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className='flex justify-between'>
-          <div className='text-left text-[#7a7346]/50 text-sm md:px-0 pt-20'>
-            <p className='md:text-base text-base'>
-              2026 All rights reserved by Sattva Holistics
+      <div className='relative z-10'>
+        {/* Main Footer Section */}
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr] gap-8 lg:gap-10 md:mt-10 mt-5'>
+          {/* About Sattva Holistics */}
+          <div>
+            <h2 className='text-[#7a7346] text-2xl md:text-3xl font-medium mb-5'>
+              Sattva Holistics
+            </h2>
+
+            <p className='text-[#7a7346] text-base leading-relaxed max-w-sm'>
+              At Sattva Holistics, we guide you toward inner peace, emotional
+              wellbeing, and energetic balance. Our healing-centered approach
+              supports personal transformation and conscious living in a
+              compassionate, uplifting environment.
+            </p>
+
+            <p className='text-[#7a7346] text-sm mt-4'>
+              Online & Offline Holistic Wellness Classes
             </p>
           </div>
-          <div className=''>
-            <ul className='flex justify-start items-start gap-2 flex-wrap text-left text-[#7a7346]/50 text-sm md:px-0 pt-20'>
-              <li>
-                <Link to='/termsandconditions'>Terms & Conditions</Link>
-              </li>
 
-              <li>
-                <Link to='/refundpolicy'>
-                  Refund & Cancellation
-                </Link>
-              </li>
+          {/* Quick Links */}
+          <nav aria-label='Footer quick links'>
+            <h3 className='text-[#7a7346] text-lg font-medium mb-5'>
+              Quick Links
+            </h3>
 
-              <li>
-                <Link to='/privacypolicy'>Privacy Policy</Link>
-              </li>
+            <ul className='flex flex-col gap-3'>
+              {quickLinks.map(item => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className='text-[#7a7346] text-sm md:text-base hover:underline underline-offset-4 transition-all duration-300'
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
+          </nav>
+
+          {/* Legal and Policy Links */}
+          <nav aria-label='Legal and policy links'>
+            <h3 className='text-[#7a7346] text-lg font-medium mb-5'>
+              Legal & Policies
+            </h3>
+
+            <ul className='flex flex-col gap-3'>
+              {policyLinks.map(item => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className='text-[#7a7346] text-sm md:text-base hover:underline underline-offset-4 transition-all duration-300'
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact Information */}
+          <div>
+            <h3 className='text-[#7a7346] text-lg font-medium mb-5'>
+              Contact Us
+            </h3>
+
+            <address className='not-italic text-[#7a7346] text-sm md:text-base'>
+              <ul className='flex flex-col gap-4'>
+                {/* Email */}
+                <li>
+                  <span className='block text-xs opacity-70 mb-1'>Email</span>
+
+                  <a
+                    href='mailto:admin@sattvaholistics.com'
+                    className='hover:underline break-words'
+                  >
+                    admin@sattvaholistics.com
+                  </a>
+                </li>
+
+                {/* Phone */}
+                <li>
+                  <span className='block text-xs opacity-70 mb-1'>Phone</span>
+
+                  <a href='tel:+919994053595' className='hover:underline'>
+                    +91 99940 53595
+                  </a>
+                </li>
+
+                {/* Registered Business Address */}
+                {/* Add the verified business address here */}
+              </ul>
+            </address>
+
+            {/* Social Media */}
+            <div className='mt-6'>
+              <h3 className='text-[#7a7346] text-base font-medium mb-3'>
+                Follow Us
+              </h3>
+
+              <ul className='flex flex-wrap gap-x-5 gap-y-3'>
+                {SocialLinks.map(item => (
+                  <li key={item.title}>
+                    <a href={item.link}>
+                      <span className='text-[#7a7346] text-sm md:text-base underline cursor-pointer'>
+                        {item.title}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </footer>
-    </>
+
+        {/* Footer Bottom */}
+        <div className='border-t border-[#7a7346]/20 mt-12 pt-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3'>
+          <p className='text-[#7a7346]/80 text-sm'>
+            © {new Date().getFullYear()} Sattva Holistics. All rights reserved.
+          </p>
+
+          <p className='text-[#7a7346]/80 text-sm'>
+            Nurturing Mind, Body & Soul.
+          </p>
+        </div>
+      </div>
+    </footer>
   )
 }
 

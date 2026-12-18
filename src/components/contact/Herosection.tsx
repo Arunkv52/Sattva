@@ -59,7 +59,8 @@ export default function HeroSection() {
                 <div>
                   <p className="text-xs uppercase tracking-widest text-[#8a8750]/70">Address</p>
                   <p className="text-lg text-[#5f5c38]">
-                    102/17 Main Road, Coimbatore, Tamil Nadu
+                    No.87 A, Bharathi
+                      Colony, 3rd Street, Peelamedu, Coimbatore - 641 004
                   </p>
                 </div>
               </div>
@@ -97,7 +98,7 @@ export default function HeroSection() {
             <div className="relative overflow-hidden border border-[#8a8750]/20 shadow-[0_50px_100px_-30px_rgba(90,88,50,0.35)]">
               <iframe
                 title="Sattva Holistics location"
-                src="https://www.google.com/maps?q=102/17+Main+Road,+Coimbatore,+Tamil+Nadu&output=embed"
+                src="https://maps.app.goo.gl/zgMF19xZa2jX783u9"
                 className="w-full h-[440px] md:h-[560px] grayscale-[10%] sepia-[8%] contrast-[1.05] saturate-[0.9]"
                 style={{ border: 0 }}
                 loading="lazy"
@@ -113,7 +114,8 @@ export default function HeroSection() {
                 Sattva Holistics
               </p>
               <p className="mt-2 text-[#5f5c38] leading-relaxed">
-                102/17 Main Road, Coimbatore, Tamil Nadu
+                No.87 A, Bharathi
+                      Colony, 3rd Street, Peelamedu, Coimbatore - 641 004
               </p>
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=102/17+Main+Road,+Coimbatore,+Tamil+Nadu"

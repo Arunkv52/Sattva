@@ -1,46 +1,44 @@
 import { Link } from 'react-router'
 
-const Whychooseus = () => {
+const consultationUrl = 'https://calendar.app.google/Qx6jKM7bxUobEgBf8'
+
+export default function Whychooseus() {
   return (
-    <section className='relative overflow-hidden'>
-      {/* Background */}
+    <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
+      <div className='flex flex-col gap-8 border-y border-[#7a7346]/25 py-10 md:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16'>
+        <div className='min-w-0 max-w-3xl'>
+          <h2 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
+            Find your own
+            <span className='block italic text-[#7a7346]'>way to wellbeing.</span>
+          </h2>
 
-      {/* Overlay */}
-      <div className='absolute inset-0 bg-[#9d9b96]' />
+          <p className='mt-5 max-w-xl text-base leading-[1.8] text-[#5e5b47] md:text-lg'>
+            Explore the practices that interest you, or book a conversation
+            to learn about available classes, formats and participation
+            options. You are welcome to begin wherever you are.
+          </p>
+        </div>
 
-      {/* Content */}
-      <div className='relative z-10 h-full max-w-7xl mx-auto px-5'>
-        <div className='flex h-full flex-col justify-between py-14'>
-          {/* Top Content */}
-          <div className='grid lg:grid-cols-2 gap-5 items-start py-5'>
-            <div>
-              <h1 className='md:max-w-3xl w-full text-white md:text-5xl text-3xl font-light leading-tight'>
-                Healing Programs for Every Stage of Your Journey
-              </h1>
+        <div className='flex shrink-0 flex-wrap items-center gap-4 lg:max-w-[280px] lg:flex-col lg:items-start'>
+          <Link
+            to='/classes'
+            className='inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-[#575337] px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#403c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+          >
+            Explore Our Classes
+            <span aria-hidden='true'>↗</span>
+          </Link>
 
-              <p className='md:mt-6 mt-3 max-w-lg text-white/80 text-base'>
-                Whether you're seeking relaxation, emotional wellbeing, inner
-                balance, or personal growth, our holistic programs are designed
-                to support you with care and intention.
-              </p>
-              <p className='md:mt-6 mt-3 max-w-lg text-white/80 text-base'>
-                Find the practice that helps you feel stronger, calmer, and more
-                connected.
-              </p>
-            </div>
-
-            <div className='flex md:justify-center justify-start lg:justify-end'>
-              <Link to={'/classes'}>
-                <button className='cursor-pointer mt-10 lg:mt-28 border border-white/60 text-white px-10 py-4 rounded-full backdrop-blur-md hover:bg-white hover:text-black transition-all duration-500'>
-                  Join Our Classes
-                </button>
-              </Link>
-            </div>
-          </div>
+          <a
+            href={consultationUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-flex min-h-12 items-center justify-center gap-4 rounded-full border border-[#575337] px-7 py-3.5 text-sm font-medium text-[#575337] hover:bg-[#575337]/5 focus-visible:outline focus-visible:outline-offset-4'
+          >
+            Book a Consultation
+            <span aria-hidden='true'>↗</span>
+          </a>
         </div>
       </div>
     </section>
   )
 }
-
-export default Whychooseus
