@@ -19,10 +19,10 @@ export default function Whychooseus() {
           </p>
         </div>
 
-        <div className='flex shrink-0 flex-wrap items-center gap-4 lg:max-w-[280px] lg:flex-col lg:items-start'>
+        <div className='flex shrink-0 flex-wrap items-center gap-4 lg:max-w-70 lg:flex-col lg:items-start'>
           <Link
             to='/classes'
-            className='inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-[#575337] px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#403c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+            className='inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-[#575337] px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#403c29] focus-visible:outline focus-visible:outline-offset-4'
           >
             Explore Our Classes
             <span aria-hidden='true'>↗</span>

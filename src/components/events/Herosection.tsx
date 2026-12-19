@@ -11,7 +11,6 @@ const linkClass =
 
 
 export default function HeroSection({
-  eventsHref = '#upcoming-events',
   calendarUrl
 }: HeroSectionProps) {
   return (
@@ -50,7 +49,7 @@ export default function HeroSection({
           <div className='mt-8 flex flex-wrap items-center gap-x-6 gap-y-4'>
             <a
               href='https://events.sattvaholistics.com/'
-              className='inline-flex items-center gap-4 rounded-full border border-[#6b6740] px-6 py-3 text-sm font-medium text-[#6b6740] transition-colors hover:bg-[#6b6740] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6740]'
+              className='inline-flex items-center gap-4 rounded-full border border-[#6b6740] px-6 py-3 text-sm font-medium text-[#6b6740] transition-colors hover:bg-[#6b6740] hover:text-white focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#6b6740]'
             >
               Explore Upcoming Events
               <span aria-hidden='true'>↓</span>
@@ -61,7 +60,7 @@ export default function HeroSection({
                 href={calendarUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='py-3 text-sm font-medium text-[#6b6740] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+                className='py-3 text-sm font-medium text-[#6b6740] underline underline-offset-4 focus-visible:outline focus-visible:outline-offset-4'
               >
                 View Full Calendar
                 <span aria-hidden='true'> ↗</span>
@@ -75,12 +74,12 @@ export default function HeroSection({
           <img
             src={EventImage}
             alt=''
-            className='aspect-[4/3] w-full object-cover sm:aspect-[5/4]'
+            className='aspect-4/3 w-full object-cover sm:aspect-5/4'
           />
 
           <div
             aria-hidden='true'
-            className='pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent'
+            className='pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent'
           />
 
           <figcaption className='absolute inset-x-0 bottom-0 p-6 text-white sm:p-10'>

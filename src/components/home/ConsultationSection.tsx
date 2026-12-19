@@ -21,7 +21,7 @@ export default function ConsultationSection() {
             href={consultationUrl}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-4 rounded-full bg-[#575337] px-7 py-4 text-sm font-medium text-white transition-colors hover:bg-[#403c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+            className='inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-4 rounded-full bg-[#575337] px-7 py-4 text-sm font-medium text-white transition-colors hover:bg-[#403c29] focus-visible:outline focus-visible:outline-offset-4'
           >
             Book a Consultation <span aria-hidden='true'>↗</span>
           </a>

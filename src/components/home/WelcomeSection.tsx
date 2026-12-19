@@ -47,7 +47,7 @@ export default function WelcomeSection() {
                 alt={activeSpace.alt}
                 loading='lazy'
                 decoding='async'
-                className='aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[4/3]'
+                className='aspect-4/3 w-full object-cover sm:aspect-16/10 lg:aspect-4/3'
               />
             </div>
             <figcaption className='mt-3 text-sm text-[#625d45]' aria-live='polite'>
@@ -77,7 +77,7 @@ export default function WelcomeSection() {
                     onClick={() => setActiveIndex(index)}
                     onMouseEnter={() => setActiveIndex(index)}
                     className={
-                      'group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#7a7346]/30 px-1 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ' +
+                      'group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#7a7346]/30 px-1 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-offset-2 ' +
                       (isActive ? 'text-[#3e4030]' : 'text-[#625d45]')
                     }
                   >

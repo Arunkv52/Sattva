@@ -183,9 +183,9 @@ export default function Herosection () {
                     lastTrigger.current = event.currentTarget
                     setSelectedClass(item)
                   }}
-                  className='group min-w-0 cursor-pointer border-b border-[#7c8140]/20 pb-7 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+                  className='group min-w-0 cursor-pointer border-b border-[#7c8140]/20 pb-7 text-left focus-visible:outline focus-visible:outline-offset-4'
                 >
-                  <span className='block aspect-[4/5] overflow-hidden'>
+                  <span className='block aspect-4/5 overflow-hidden'>
                     <img
                       src={item.image}
                       alt=''
@@ -217,7 +217,7 @@ export default function Herosection () {
         }}
       >
         <SheetContent
-          className='w-full! max-w-[1100px]! overflow-y-auto bg-white p-0 text-neutral-900'
+          className='w-full! max-w-275! overflow-y-auto bg-white p-0 text-neutral-900'
           aria-describedby={undefined}
           onCloseAutoFocus={event => {
             if (lastTrigger.current) {
@@ -232,7 +232,7 @@ export default function Herosection () {
           {ActiveComponent ? (
             <ActiveComponent />
           ) : selectedClass ? (
-            <article className='mx-auto w-full max-w-[1040px] px-5 pb-12 pt-16 sm:px-8 lg:px-12'>
+            <article className='mx-auto w-full max-w-260 px-5 pb-12 pt-16 sm:px-8 lg:px-12'>
               <h1 className='font-serif text-4xl tracking-tight md:text-5xl'>
                 {selectedClass.title}
               </h1>

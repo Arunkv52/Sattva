@@ -93,7 +93,7 @@ const HeroSection = ({
       {/* Dark overlay keeps the headline readable over moving footage */}
       <div
         aria-hidden='true'
-        className='pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15'
+        className='pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-black/15'
       />
 
       {/* Keep the existing navigation in front of the media */}
@@ -104,7 +104,7 @@ const HeroSection = ({
       {/* Hero content */}
       <div className='relative z-10  flex w-full flex-1 flex-col justify-end px-5 pb-8 pt-28 sm:px-8 md:px-12 md:pb-12 md:pt-40'>
         <div className=''>
-          <h1 className='font-serif text-6xl font-normal leading-[0.99] tracking-[-0.035em] text-[#faf9f5]'>
+          <h1 className='font-serif md:text-6xl text-5xl font-normal leading-[0.99] tracking-[-0.035em] text-[#faf9f5]'>
             Restore Balance.
             <span className='mt-2 block italic text-[#e7cf9d]'>
               Awaken Your Inner Energy.
@@ -119,14 +119,14 @@ const HeroSection = ({
           <div className='mt-8 flex flex-wrap items-center gap-4'>
             <Link
               to={classesPath}
-              className='inline-flex min-h-12 items-center gap-5 rounded-full bg-[#faf9f5] px-7 py-3.5 text-sm font-semibold text-[#28362b] transition-colors hover:bg-[#e7cf9d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+              className='inline-flex min-h-12 items-center gap-5 rounded-full bg-[#faf9f5] px-7 py-3.5 text-sm font-semibold text-[#28362b] transition-colors hover:bg-[#e7cf9d] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white'
             >
               Explore Classes <span aria-hidden='true'>↗</span>
             </Link>
 
             <Link
               to='/contact'
-              className='inline-flex min-h-12 items-center gap-3 rounded-full border border-white/65 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+              className='inline-flex min-h-12 items-center gap-3 rounded-full border border-white/65 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white'
             >
               Get in Touch
             </Link>
@@ -144,7 +144,7 @@ const HeroSection = ({
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label='Sattva Holistics on Facebook'
-                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white'
               >
                 <FaFacebookF aria-hidden='true' />
               </a>
@@ -156,7 +156,7 @@ const HeroSection = ({
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label='Sattva Holistics on Instagram'
-                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white'
               >
                 <FaInstagram aria-hidden='true' />
               </a>
@@ -166,7 +166,7 @@ const HeroSection = ({
               <button
                 type='button'
                 onClick={toggleVideo}
-                className='inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 text-xs font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+                className='inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 text-xs font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white'
               >
                 <span aria-hidden='true'>{isPlaying ? 'Ⅱ' : '▶'}</span>
                 {isPlaying ? 'Pause video' : 'Play video'}

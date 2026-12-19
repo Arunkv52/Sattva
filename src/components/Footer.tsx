@@ -134,7 +134,7 @@ const Footer = () => {
 
                   <a
                     href='mailto:admin@sattvaholistics.com'
-                    className='hover:underline break-words'
+                    className='hover:underline wrap-break-word'
                   >
                     admin@sattvaholistics.com
                   </a>
