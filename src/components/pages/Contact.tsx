@@ -21,7 +21,7 @@ export default function ContactUs() {
       <Navbar />
 
       <main className='min-h-screen bg-[#f7f6f2] px-5 py-14 text-[#454438] sm:px-8 md:py-20 md:px-10'>
-        <div className='md:pt-0 pt-15'>
+        <div className='md:pt-0 pt-18'>
           <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
             <Link to='/' className={linkClass}>Home</Link>
             <span aria-hidden='true' className='mx-2'>/</span>
