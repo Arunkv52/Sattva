@@ -18,7 +18,7 @@ export default function HeroSection({
     <section className='bg-[#faf9f5] px-5 py-16 text-[#29261f] sm:px-8 md:py-24 md:px-10'>
       <div className='flex flex-col items-start gap-10 lg:flex-row lg:gap-20'>
         {/* Event introduction */}
-        <div className='w-full lg:w-[42%]'>
+        <div className='w-full lg:w-[42%] md:pt-0 pt-15'>
            <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
             <Link to='/' className={linkClass}>
               Home
@@ -49,7 +49,7 @@ export default function HeroSection({
 
           <div className='mt-8 flex flex-wrap items-center gap-x-6 gap-y-4'>
             <a
-              href={eventsHref}
+              href='https://events.sattvaholistics.com/'
               className='inline-flex items-center gap-4 rounded-full border border-[#6b6740] px-6 py-3 text-sm font-medium text-[#6b6740] transition-colors hover:bg-[#6b6740] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6740]'
             >
               Explore Upcoming Events

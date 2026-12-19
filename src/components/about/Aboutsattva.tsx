@@ -5,7 +5,7 @@ const linkClass =
 
 export default function Aboutsattva() {
   return (
-    <section className='bg-[#f7f6f2] px-5 pb-12 pt-14 sm:px-8 md:pb-16 md:pt-24 md:px-10'>
+    <section className='bg-[#f7f6f2] px-5 pb-12 pt-30 sm:px-8 md:pb-16 md:pt-24 md:px-10'>
       <div className=''>
         <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
             <Link to='/' className={linkClass}>Home</Link>

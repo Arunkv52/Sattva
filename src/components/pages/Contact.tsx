@@ -21,7 +21,7 @@ export default function ContactUs() {
       <Navbar />
 
       <main className='min-h-screen bg-[#f7f6f2] px-5 py-14 text-[#454438] sm:px-8 md:py-20 md:px-10'>
-        <div className=''>
+        <div className='md:pt-0 pt-15'>
           <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
             <Link to='/' className={linkClass}>Home</Link>
             <span aria-hidden='true' className='mx-2'>/</span>
@@ -29,7 +29,7 @@ export default function ContactUs() {
           </nav>
 
           {/* Introduction */}
-          <header className='border-b border-[#7a7346]/25 pb-8 md:pb-10'>
+          <header className=' pb-8 md:pb-10'>
             <h1 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
               Contact <span className='italic text-[#7a7346]'>Us.</span>
             </h1>

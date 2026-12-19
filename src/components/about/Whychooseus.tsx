@@ -5,7 +5,7 @@ const consultationUrl = 'https://calendar.app.google/Qx6jKM7bxUobEgBf8'
 export default function Whychooseus() {
   return (
     <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
-      <div className='flex flex-col gap-8 border-y border-[#7a7346]/25 py-10 md:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16'>
+      <div className='flex flex-col gap-8  py-10 md:py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16'>
         <div className='min-w-0 max-w-3xl'>
           <h2 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
             Find your own

@@ -141,7 +141,7 @@ export default function Herosection () {
     <>
       {/* Keep the original course thumbnails on the main services listing. */}
       <section className='bg-[#f4f3ef] py-16 md:py-24'>
-        <div className='px-5 md:px-10'>
+        <div className='px-5 md:px-10 md:pt-0 pt-15'>
           <nav aria-label='Breadcrumb' className='mb-6 text-sm text-[#625d45]'>
             <Link to='/' className={linkClass}>
               Home

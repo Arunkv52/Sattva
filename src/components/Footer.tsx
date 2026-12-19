@@ -4,9 +4,10 @@ import Noise from './Noise'
 
 const quickLinks = [
   { title: 'Home', path: '/' },
-  { title: 'About Us', path: '/about-us' },
+  { title: 'About', path: '/about' },
   { title: 'Our Classes', path: '/classes' },
-  { title: 'Contact Us', path: '/contact-us' }
+  { title: 'Events', path: '/events' },
+  { title: 'Contact', path: '/contact' }
 ]
 
 const policyLinks = [

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 export default function About() {
   return (
     <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
-      <div className='flex flex-col gap-8 border-y border-[#7a7346]/25 py-12 md:py-16 lg:flex-row lg:items-center lg:gap-20'>
+      <div className='flex flex-col gap-8  py-12 md:py-16 lg:flex-row lg:items-center lg:gap-20'>
         <div className='min-w-0 lg:flex-1'>
           <h2 className='font-serif text-[clamp(2.65rem,5.5vw,5.8rem)] font-normal leading-[1.07] tracking-[-0.04em] text-[#3e4030]'>
             Heal naturally.

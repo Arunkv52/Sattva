@@ -32,7 +32,7 @@ export default function WelcomeSection() {
 
   return (
     <section className='bg-[#f7f6f2] px-5 py-14 sm:px-8 md:py-20 md:px-10'>
-      <div className='border-t border-[#7a7346]/25 pt-10 md:pt-14'>
+      <div className=' pt-10 md:pt-14'>
         <h2 className='font-serif text-4xl font-normal leading-tight tracking-tight text-[#3e4030] sm:text-5xl lg:text-6xl'>
           Choose your <span className='italic text-[#7a7346]'>way to learn.</span>
         </h2>
